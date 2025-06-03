@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Belajar SMA Kelas 10 Semester 2 (Detail)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Visualization & Content Choices: 
+        - Geografi: Detail pada setiap lapisan geosfer, jenis peta, komponen SIG, dan contoh mitigasi bencana diperluas. Chart kependudukan tetap.
+        - Sosiologi: Penjelasan mendalam tentang status & peran, bentuk stratifikasi, jenis diferensiasi, contoh interaksi sosial, dan detail teori perubahan sosial.
+        - Matematika: Materi trigonometri, fungsi kuadrat, dan vektor diuraikan secara komprehensif sesuai kurikulum, termasuk rumus, contoh, dan aplikasi. Kalkulator trigonometri dipertahankan.
+        Struktur konten yang lebih rinci bertujuan untuk memberikan pemahaman yang lebih utuh kepada siswa, sementara elemen interaktif membantu navigasi. -->
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #FAF8F5; color: #3D352F; }
+        .subject-card { transition: transform 0.3s ease, box-shadow 0.3s ease; background-color: #FFFFFF; border: 1px solid #EAE0D5; }
+        .subject-card:hover { transform: translateY(-8px); box-shadow: 0 15px 20px -5px rgba(0,0,0,0.07), 0 6px 8px -6px rgba(0,0,0,0.07); }
+        .content-section { display: none; }
+        .active-content { display: block; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .sticky-nav-active { background-color: #F1EBE4/90; backdrop-filter: blur(12px); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05); }
+        .nav-item { transition: all 0.2s; color: #6B5E54; }
+        .nav-item:hover, .nav-item-active { background-color: #E2DBCF; color: #4A403A; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 350px; max-height: 45vh; background-color: #FFF; padding: 1rem; border-radius: 0.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .accordion-item { border: 1px solid #EAE0D5; border-radius: 0.5rem; margin-bottom: 0.75rem; background-color: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+        .accordion-header { background-color: #F8F7F4; transition: background-color 0.2s; }
+        .accordion-header:hover { background-color: #F1EBE4; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out, padding 0.5s ease-out; padding: 0 1.5rem; }
+        .accordion-content.open { padding: 1.5rem; }
+        .tab-content { display: none; animation: fadeIn 0.3s; }
+        .active-tab { display: block; }
+        .tab-btn { color: #6B5E54; border-bottom-width: 2px; border-color: transparent; }
+        .tab-btn-active { border-color: #8C6A5D; color: #4A403A; font-weight: 600; }
+        .content-card { background-color: #FFFFFF; padding: 1.5rem; border-radius: 0.75rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #EAE0D5; }
+        h3, h4 { color: #5C4B3E; }
+        li { margin-bottom: 0.5rem; }
+        strong { color: #4A403A; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav id="sticky-nav" class="sticky top-0 z-50 hidden py-3 transition-all duration-300">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <button id="home-btn" class="text-lg font-semibold text-[#4A403A] hover:text-[#8C6A5D] transition-colors">← Halaman Utama</button>
+            <div id="nav-links" class="hidden md:flex space-x-3"></div>
+        </div>
+    </nav>
+
+    <div id="home" class="container mx-auto px-6 py-16 md:py-24 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-[#4A403A] mb-5">Materi Belajar SMA Kelas 10</h1>
+        <p class="text-lg md:text-xl text-gray-600 mb-14 max-w-3xl mx-auto">Selamat datang di pusat pembelajaran interaktif! Pilih mata pelajaran untuk mendalami materi semester kedua dengan lebih detail dan menyenangkan.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+            <div id="geografi-card" class="subject-card cursor-pointer p-8 rounded-xl text-center" data-subject="geografi">
+                <div class="text-6xl mb-5">🌍</div>
+                <h2 class="text-2xl font-semibold text-[#6B8E23] mb-3">Geografi</h2>
+                <p class="text-gray-500 text-sm">Menjelajahi fenomena geosfer, keterampilan pemetaan, hingga mitigasi bencana alam.</p>
+            </div>
+            <div id="sosiologi-card" class="subject-card cursor-pointer p-8 rounded-xl text-center" data-subject="sosiologi">
+                <div class="text-6xl mb-5">👥</div>
+                <h2 class="text-2xl font-semibold text-[#4682B4] mb-3">Sosiologi</h2>
+                <p class="text-gray-500 text-sm">Memahami struktur masyarakat, interaksi sosial, dan dinamika perubahan sosial.</p>
+            </div>
+            <div id="matematika-card" class="subject-card cursor-pointer p-8 rounded-xl text-center" data-subject="matematika">
+                <div class="text-6xl mb-5">📐</div>
+                <h2 class="text-2xl font-semibold text-[#FF8C00] mb-3">Matematika</h2>
+                <p class="text-gray-500 text-sm">Menguasai trigonometri, fungsi kuadrat, dan konsep dasar vektor.</p>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-content" class="container mx-auto px-6 py-10">
+        
+        <section id="geografi" class="content-section">
+            <header class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-[#6B8E23] mb-3">🌍 Geografi: Memahami Bumi dan Kehidupan</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Geografi mengajak kita menyelami kompleksitas planet Bumi, dari lapisan-lapisannya hingga interaksi manusia dengan lingkungan. Pemahaman ini krusial untuk membentuk kesadaran global dan kepedulian terhadap lingkungan.</p>
+            </header>
+
+            <div id="geografi-content-container" class="space-y-10">
+                <div id="geo-dinamika" class="content-card">
+                    <h3 class="text-2xl font-semibold mb-5">Dinamika Geosfer dan Dampaknya Terhadap Kehidupan</h3>
+                    <p class="mb-6 text-gray-600">Geosfer adalah sistem kompleks yang terdiri dari berbagai lapisan yang saling berinteraksi dan memengaruhi kehidupan di Bumi. Mari kita telaah masing-masing lapisan ini lebih dalam.</p>
+                    <div class="space-y-4">
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>1. Litosfer (Lapisan Batuan)</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>Pengertian:</strong> Litosfer adalah lapisan kerak Bumi terluar yang bersifat padat dan kaku, tersusun atas batuan dan mineral. Ketebalannya bervariasi, lebih tebal di bawah benua daripada di bawah samudra.</p>
+                                <p class="mt-2"><strong>Komponen Utama:</strong> Terdiri dari lempeng-lempeng tektonik yang terus bergerak.</p>
+                                <p class="mt-2"><strong>Proses Pembentuk Muka Bumi:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Tenaga Endogen (dari dalam Bumi):</strong>
+                                        <ul class="list-circle list-inside ml-6">
+                                            <li><strong>Tektonisme:</strong> Pergerakan lempeng tektonik (epirogenetik: lambat & luas, orogenetik: cepat & sempit membentuk pegunungan). Menghasilkan lipatan (fold) dan patahan (fault).</li>
+                                            <li><strong>Vulkanisme:</strong> Aktivitas magma dari dalam Bumi yang keluar ke permukaan (intrusi: magma tidak sampai permukaan, ekstrusi: magma sampai permukaan/erupsi). Membentuk gunung api.</li>
+                                            <li><strong>Seisme (Gempa Bumi):</strong> Getaran di permukaan Bumi akibat pelepasan energi dari dalam secara tiba-tiba (tektonik, vulkanik, runtuhan).</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Tenaga Eksogen (dari luar Bumi):</strong>
+                                        <ul class="list-circle list-inside ml-6">
+                                            <li><strong>Pelapukan:</strong> Proses penghancuran batuan (mekanik/fisik, kimiawi, organik).</li>
+                                            <li><strong>Erosi:</strong> Pengikisan batuan/tanah oleh air, angin, es, atau gravitasi.</li>
+                                            <li><strong>Sedimentasi:</strong> Pengendapan material hasil erosi.</li>
+                                            <li><strong>Mass Wasting:</strong> Pergerakan massa batuan/tanah menuruni lereng karena gravitasi.</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                                <p class="mt-2"><strong>Dampak:</strong> Membentuk relief muka Bumi (gunung, lembah, dataran), menyediakan sumber daya mineral dan bahan tambang, serta memengaruhi kesuburan tanah.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                             <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>2. Atmosfer (Lapisan Udara)</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>Pengertian:</strong> Atmosfer adalah lapisan gas yang menyelimuti Bumi, melindungi dari radiasi Matahari berbahaya dan meteoroid, serta mengatur suhu Bumi.</p>
+                                <p class="mt-2"><strong>Lapisan-Lapisan Atmosfer (dari bawah ke atas):</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Troposfer (0-12 km):</strong> Tempat terjadinya fenomena cuaca (awan, hujan, angin), suhu menurun seiring ketinggian.</li>
+                                    <li><strong>Stratosfer (12-50 km):</strong> Terdapat lapisan ozon (O3) yang menyerap radiasi UV. Suhu meningkat seiring ketinggian.</li>
+                                    <li><strong>Mesosfer (50-85 km):</strong> Melindungi Bumi dari meteor, suhu menurun drastis.</li>
+                                    <li><strong>Termosfer/Ionosfer (85-600 km):</strong> Terjadi ionisasi gas, memantulkan gelombang radio. Terdapat aurora. Suhu meningkat tajam.</li>
+                                    <li><strong>Eksosfer (>600 km):</strong> Lapisan terluar, batas dengan luar angkasa.</li>
+                                </ul>
+                                <p class="mt-2"><strong>Unsur Cuaca dan Iklim:</strong> Suhu udara, tekanan udara, angin, kelembapan udara, awan, curah hujan, penyinaran Matahari.</p>
+                                <p class="mt-2"><strong>Dampak:</strong> Memungkinkan kehidupan, mengatur siklus hidrologi, memengaruhi aktivitas manusia (pertanian, penerbangan).</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>3. Hidrosfer (Lapisan Air)</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>Pengertian:</strong> Hidrosfer mencakup semua bentuk air yang ada di Bumi, baik di permukaan, di bawah permukaan, maupun di atmosfer.</p>
+                                <p class="mt-2"><strong>Komponen Hidrosfer:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Perairan Darat:</strong> Sungai, danau, rawa, air tanah, gletser.</li>
+                                    <li><strong>Perairan Laut:</strong> Samudra, laut, selat, teluk.</li>
+                                    <li><strong>Air di Atmosfer:</strong> Uap air, awan.</li>
+                                </ul>
+                                <p class="mt-2"><strong>Siklus Hidrologi (Siklus Air):</strong> Proses pergerakan air secara kontinu.</p>
+                                <ul class="list-circle list-inside ml-6 text-gray-600">
+                                    <li><strong>Evaporasi:</strong> Penguapan air dari permukaan perairan.</li>
+                                    <li><strong>Transpirasi:</strong> Penguapan air dari tumbuhan.</li>
+                                    <li><strong>Evapotranspirasi:</strong> Gabungan evaporasi dan transpirasi.</li>
+                                    <li><strong>Kondensasi:</strong> Perubahan uap air menjadi titik-titik air (awan).</li>
+                                    <li><strong>Presipitasi:</strong> Jatuhnya air dari atmosfer ke Bumi (hujan, salju, hujan es).</li>
+                                    <li><strong>Infiltrasi:</strong> Perembesan air ke dalam tanah.</li>
+                                    <li><strong>Perkolasi:</strong> Pergerakan air di dalam tanah.</li>
+                                    <li><strong>Runoff:</strong> Aliran air di permukaan tanah.</li>
+                                </ul>
+                                <p class="mt-2"><strong>Dampak:</strong> Sumber kehidupan, irigasi, transportasi, pembangkit listrik, memengaruhi iklim.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>4. Biosfer (Lapisan Kehidupan)</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>Pengertian:</strong> Biosfer adalah bagian dari Bumi yang menjadi tempat tinggal makhluk hidup (manusia, hewan, tumbuhan, mikroorganisme).</p>
+                                <p class="mt-2"><strong>Faktor Persebaran Flora dan Fauna:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Klimatik:</strong> Suhu, curah hujan, kelembapan, angin, sinar Matahari.</li>
+                                    <li><strong>Edafik (Tanah):</strong> Tekstur, struktur, pH, kandungan organik tanah.</li>
+                                    <li><strong>Topografi (Relief):</strong> Ketinggian tempat, kemiringan lereng.</li>
+                                    <li><strong>Biotik:</strong> Interaksi antar makhluk hidup (kompetisi, predasi, simbiosis), peran manusia.</li>
+                                </ul>
+                                <p class="mt-2"><strong>Bioma Utama Dunia:</strong> Hutan Hujan Tropis, Sabana, Stepa, Gurun, Hutan Gugur, Taiga, Tundra.</p>
+                                <p class="mt-2"><strong>Keanekaragaman Hayati Indonesia:</strong> Termasuk negara megabiodiversitas, dipengaruhi letak geografis (garis Wallace & Weber). Flora tipe Asiatis, Australis, Peralihan. Fauna tipe Asiatis, Australis, Peralihan.</p>
+                                <p class="mt-2"><strong>Dampak:</strong> Sumber pangan, oksigen, bahan baku industri, menjaga keseimbangan ekosistem.</p>
+                            </div>
+                        </div>
+                         <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>5. Antroposfer (Dinamika Kependudukan)</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>Pengertian:</strong> Antroposfer adalah lapisan manusia dan aktivitasnya di permukaan Bumi. Fokus utama adalah dinamika kependudukan.</p>
+                                <p class="mt-2"><strong>Sumber Data Kependudukan:</strong> Sensus penduduk, registrasi penduduk, survei penduduk.</p>
+                                <p class="mt-2"><strong>Aspek Kuantitatif Kependudukan:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Jumlah dan Pertumbuhan Penduduk:</strong>
+                                        <ul class="list-circle list-inside ml-6">
+                                            <li>Kelahiran (Natalitas): Angka kelahiran kasar (CBR), angka kelahiran menurut usia (ASBR). Faktor pro-natalitas (nikah muda, anggapan banyak anak banyak rezeki) dan anti-natalitas (program KB, wanita karir, penundaan usia nikah).</li>
+                                            <li>Kematian (Mortalitas): Angka kematian kasar (CDR), angka kematian bayi (IMR). Faktor pro-mortalitas (fasilitas kesehatan kurang, gizi buruk, bencana) dan anti-mortalitas (fasilitas kesehatan baik, gizi baik, lingkungan bersih).</li>
+                                            <li>Migrasi: Perpindahan penduduk (imigrasi, emigrasi, transmigrasi, urbanisasi).</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Komposisi Penduduk:</strong> Berdasarkan usia dan jenis kelamin (piramida penduduk: ekspansif, stasioner, konstruktif), pendidikan, pekerjaan, agama.</li>
+                                    <li><strong>Kepadatan Penduduk:</strong> Aritmatik, fisiologis, agraris.</li>
+                                </ul>
+                                <p class="mt-2"><strong>Aspek Kualitatif Kependudukan:</strong> Tingkat pendidikan, tingkat kesehatan, tingkat pendapatan/kesejahteraan.</p>
+                                <p class="mt-2"><strong>Masalah Kependudukan:</strong> Pertumbuhan tinggi, persebaran tidak merata, kualitas rendah, pengangguran, kemiskinan, urbanisasi berlebih.</p>
+                                <p class="mt-2"><strong>Upaya Mengatasi Masalah Kependudukan:</strong> Program KB, pemerataan pembangunan, peningkatan kualitas pendidikan dan kesehatan, penciptaan lapangan kerja.</p>
+                                <div id="geosfer-detail-container" class="mt-6 p-4 bg-gray-50 rounded-lg min-h-[100px]">
+                                    <p class="text-sm text-center text-gray-500">Visualisasi data kependudukan akan ditampilkan di sini.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="geo-keterampilan" class="content-card">
+                    <h3 class="text-2xl font-semibold mb-5">Keterampilan Dasar Geografi: Peta, Penginderaan Jauh (PJ), dan Sistem Informasi Geografis (SIG)</h3>
+                     <div class="space-y-4">
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>🗺️ Peta</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>Pengertian:</strong> Gambaran konvensional permukaan Bumi atau benda angkasa lainnya pada bidang datar, diperkecil dengan skala tertentu, dan dilengkapi simbol sebagai keterangan.</p>
+                                <p class="mt-2"><strong>Fungsi Peta:</strong> Menunjukkan lokasi, memperlihatkan ukuran dan jarak, menyajikan data tentang potensi suatu daerah, alat bantu perencanaan pembangunan.</p>
+                                <p class="mt-2"><strong>Komponen Peta:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li>Judul Peta, Skala Peta (numerik, grafis, verbal), Orientasi/Arah Mata Angin, Simbol Peta (titik, garis, area, warna), Legenda, Inset, Garis Astronomis (Lintang & Bujur), Lettering, Sumber dan Tahun Pembuatan Peta, Garis Tepi.</li>
+                                </ul>
+                                <p class="mt-2"><strong>Jenis Peta Berdasarkan Isi:</strong> Peta Umum (Korografi, Topografi, Dunia), Peta Tematik (Peta Curah Hujan, Peta Kepadatan Penduduk).</p>
+                                <p class="mt-2"><strong>Jenis Peta Berdasarkan Skala:</strong> Kadaster (1:100 - 1:5.000), Skala Besar (1:5.001 - 1:250.000), Skala Sedang (1:250.001 - 1:500.000), Skala Kecil (1:500.001 - 1:1.000.000), Geografis/Dunia (>1:1.000.000).</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>🛰️ Penginderaan Jauh (PJ)</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>Pengertian:</strong> Ilmu dan seni untuk memperoleh informasi tentang objek, daerah, atau fenomena melalui analisis data yang diperoleh dengan suatu alat tanpa kontak langsung dengan objek yang dikaji.</p>
+                                <p class="mt-2"><strong>Komponen PJ:</strong> Sumber Tenaga (aktif/pasif), Atmosfer, Interaksi Tenaga dengan Objek, Sensor (fotografik/kamera, elektronik/scanner), Wahana (pesawat terbang, satelit), Perolehan Data (manual/visual, digital), Pengguna Data.</p>
+                                <p class="mt-2"><strong>Jenis Citra PJ:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Citra Foto (Fotografik):</strong> Berdasarkan spektrum elektromagnetik (ultraviolet, ortokromatik, pankromatik, inframerah), sumbu kamera, sudut liputan, jenis kamera, warna, wahana.</li>
+                                    <li><strong>Citra Non-Foto (Elektronik):</strong> Berdasarkan sensor (citra tunggal, citra multispektral), spektrum elektromagnetik (inframerah termal, gelombang mikro/radar), wahana (dirgantara/pesawat, antariksa/satelit seperti Landsat, SPOT, IKONOS).</li>
+                                </ul>
+                                <p class="mt-2"><strong>Interpretasi Citra:</strong> Pengenalan objek pada citra berdasarkan ciri spasial (bentuk, ukuran, pola, bayangan, situs, asosiasi, tekstur), spektral (rona/warna), dan temporal.</p>
+                                <p class="mt-2"><strong>Manfaat PJ:</strong> Pemetaan penggunaan lahan, pemantauan bencana, eksplorasi sumber daya alam, perencanaan tata ruang, bidang militer.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>💻 Sistem Informasi Geografis (SIG)</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>Pengertian:</strong> Sistem berbasis komputer yang digunakan untuk memasukkan, menyimpan, memanggil kembali, mengolah, menganalisis, dan menghasilkan data bereferensi geografis (data spasial).</p>
+                                <p class="mt-2"><strong>Komponen SIG:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Perangkat Keras (Hardware):</strong> CPU, monitor, printer, plotter, digitizer, scanner.</li>
+                                    <li><strong>Perangkat Lunak (Software):</strong> ArcGIS, QGIS, MapInfo.</li>
+                                    <li><strong>Data:</strong> Data Spasial (vektor: titik, garis, poligon; raster: grid/piksel), Data Atribut (deskripsi data spasial).</li>
+                                    <li><strong>Manajemen (Brainware/User):</strong> Keahlian manusia dalam mengoperasikan SIG.</li>
+                                </ul>
+                                <p class="mt-2"><strong>Tahapan Kerja SIG:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Input Data:</strong> Digitasi peta, scanning, tabulasi data atribut, impor data dari format lain.</li>
+                                    <li><strong>Manajemen Data:</strong> Pengarsipan, pemodelan data, pembaruan data.</li>
+                                    <li><strong>Manipulasi dan Analisis Data:</strong> Buffering, overlay (tumpang susun), skoring, analisis jaringan, analisis 3D.</li>
+                                    <li><strong>Output/Penyajian Data:</strong> Peta, tabel, grafik, laporan.</li>
+                                </ul>
+                                <p class="mt-2"><strong>Manfaat SIG:</strong> Perencanaan tata ruang, manajemen sumber daya alam, analisis dampak lingkungan, penentuan lokasi optimal, mitigasi bencana.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="geo-mitigasi" class="content-card">
+                    <h3 class="text-2xl font-semibold mb-5">Mitigasi dan Adaptasi Bencana Alam</h3>
+                    <p class="mb-4 text-gray-600">Indonesia terletak di wilayah rawan bencana (Ring of Fire, pertemuan lempeng). Mitigasi adalah serangkaian upaya untuk mengurangi risiko bencana, baik melalui pembangunan fisik maupun penyadaran dan peningkatan kemampuan menghadapi ancaman bencana. Adaptasi adalah penyesuaian sistem alam dan manusia terhadap dampak bencana.</p>
+                    <div class="grid md:grid-cols-2 gap-6 mt-4">
+                        <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                            <h4 class="font-semibold text-xl text-red-700 mb-3">Mitigasi Struktural</h4>
+                            <p class="text-red-600 text-sm">Upaya teknis rekayasa atau pembangunan fisik untuk mengurangi kerentanan terhadap bencana.</p>
+                            <ul class="list-disc list-inside ml-4 mt-2 text-red-600 text-sm">
+                                <li>Pembangunan rumah tahan gempa.</li>
+                                <li>Pembuatan tanggul penahan banjir/abrasi.</li>
+                                <li>Pemasangan sistem peringatan dini (EWS) tsunami, longsor.</li>
+                                <li>Pembuatan sabo dam untuk menahan lahar dingin.</li>
+                                <li>Pembangunan jalur evakuasi dan shelter.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                            <h4 class="font-semibold text-xl text-blue-700 mb-3">Mitigasi Non-Struktural</h4>
+                            <p class="text-blue-600 text-sm">Upaya non-fisik melalui kebijakan, peraturan, peningkatan kapasitas, dan kesadaran masyarakat.</p>
+                            <ul class="list-disc list-inside ml-4 mt-2 text-blue-600 text-sm">
+                                <li>Penyusunan tata ruang berbasis risiko bencana.</li>
+                                <li>Pendidikan dan pelatihan kesiapsiagaan bencana.</li>
+                                <li>Sosialisasi dan kampanye sadar bencana.</li>
+                                <li>Pengembangan kearifan lokal dalam menghadapi bencana.</li>
+                                <li>Pembentukan tim siaga bencana di masyarakat.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-gray-600"><strong>Contoh Adaptasi:</strong> Petani mengubah pola tanam sesuai perubahan iklim, masyarakat pesisir menanam mangrove untuk mengurangi abrasi, penggunaan teknologi hemat air di daerah kering.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sosiologi" class="content-section">
+            <header class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-[#4682B4] mb-3">👥 Sosiologi: Mengenal Masyarakat dan Interaksinya</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Sosiologi adalah ilmu yang mempelajari masyarakat, perilaku sosial manusia, pola-pola hubungan, interaksi sosial, dan budaya. Memahami sosiologi membantu kita melihat dunia dari perspektif yang lebih luas dan kritis.</p>
+            </header>
+            
+            <div id="sosiologi-content-container" class="space-y-10">
+                <div id="sos-struktur" class="content-card">
+                    <h3 class="text-2xl font-semibold mb-5">Struktur, Stratifikasi, dan Diferensiasi Sosial</h3>
+                    <p class="mb-6 text-gray-600">Setiap masyarakat memiliki tatanan atau struktur yang mengatur hubungan antar anggotanya. Struktur ini dapat bersifat vertikal (menunjukkan tingkatan) maupun horizontal (menunjukkan keberagaman yang setara).</p>
+                    <div class="space-y-4">
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>1. Struktur Sosial (Status dan Peran)</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>Pengertian:</strong> Pola hubungan timbal balik antar individu dan antar kelompok dalam masyarakat, serta bagaimana pola-pola tersebut membentuk tatanan sosial.</p>
+                                <p class="mt-2"><strong>Unsur Dasar Struktur Sosial:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Status Sosial:</strong> Posisi atau kedudukan seseorang dalam suatu kelompok sosial atau masyarakat secara umum.
+                                        <ul class="list-circle list-inside ml-6">
+                                            <li><strong>Ascribed Status:</strong> Diperoleh karena kelahiran (misal: jenis kelamin, ras, keturunan bangsawan).</li>
+                                            <li><strong>Achieved Status:</strong> Diperoleh melalui usaha dan kemampuan pribadi (misal: profesi dokter, gelar sarjana).</li>
+                                            <li><strong>Assigned Status:</strong> Diberikan oleh masyarakat atau kelompok sebagai penghargaan (misal: gelar pahlawan, ketua adat).</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Peran Sosial (Role):</strong> Perilaku yang diharapkan dari seseorang yang memiliki status tertentu. Peran adalah aspek dinamis dari status.
+                                        <ul class="list-circle list-inside ml-6">
+                                            <li><strong>Konflik Peran:</strong> Terjadi ketika seseorang memiliki beberapa status yang perannya saling bertentangan.</li>
+                                            <li><strong>Ketegangan Peran:</strong> Kesulitan menjalankan peran karena tuntutan yang beragam dalam satu status.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Kelompok Sosial:</strong> Kumpulan individu yang memiliki kesadaran bersama akan keanggotaannya dan saling berinteraksi.</li>
+                                    <li><strong>Institusi Sosial (Lembaga Sosial):</strong> Sistem norma yang terorganisir untuk memenuhi kebutuhan pokok manusia dalam masyarakat (misal: keluarga, pendidikan, ekonomi, politik, agama).</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>2. Stratifikasi Sosial (Pelapisan Sosial Vertikal)</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>Pengertian:</strong> Pembedaan atau pengelompokan anggota masyarakat secara vertikal (bertingkat) berdasarkan kriteria tertentu, sehingga ada kelas sosial atas, menengah, dan bawah.</p>
+                                <p class="mt-2"><strong>Dasar Stratifikasi Sosial:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Kekayaan:</strong> Kepemilikan harta benda.</li>
+                                    <li><strong>Kekuasaan (Wewenang):</strong> Kemampuan memengaruhi orang lain.</li>
+                                    <li><strong>Kehormatan/Keturunan:</strong> Status yang diwariskan.</li>
+                                    <li><strong>Pendidikan/Ilmu Pengetahuan:</strong> Tingkat pendidikan formal atau keahlian.</li>
+                                </ul>
+                                <p class="mt-2"><strong>Sifat Stratifikasi Sosial:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Stratifikasi Terbuka:</strong> Memungkinkan mobilitas sosial vertikal (naik/turun kelas). Contoh: masyarakat industri modern.</li>
+                                    <li><strong>Stratifikasi Tertutup:</strong> Membatasi atau tidak memungkinkan mobilitas sosial vertikal. Contoh: sistem kasta di India (tradisional).</li>
+                                    <li><strong>Stratifikasi Campuran:</strong> Gabungan terbuka dan tertutup. Contoh: masyarakat Bali (kasta masih ada, tapi mobilitas di bidang lain terbuka).</li>
+                                </ul>
+                                <p class="mt-2"><strong>Fungsi Stratifikasi Sosial:</strong> Distribusi hak istimewa, menjadi landasan pembentukan peran, alat solidaritas antar individu sekelas, pendorong mobilitas.</p>
+                                <p class="mt-2"><strong>Konsekuensi:</strong> Perbedaan gaya hidup, peluang, kesadaran kelas.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>3. Diferensiasi Sosial (Pembedaan Sosial Horizontal)</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>Pengertian:</strong> Pengelompokan atau pembedaan anggota masyarakat secara horizontal (sejajar, tidak bertingkat) berdasarkan ciri-ciri tertentu.</p>
+                                <p class="mt-2"><strong>Dasar Diferensiasi Sosial:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Ras:</strong> Berdasarkan ciri-ciri fisik (warna kulit, rambut, bentuk wajah). Misal: Kaukasoid, Mongoloid, Negroid.</li>
+                                    <li><strong>Suku Bangsa (Etnis):</strong> Berdasarkan kesamaan budaya, bahasa, adat istiadat, asal-usul. Misal: Jawa, Sunda, Batak.</li>
+                                    <li><strong>Agama:</strong> Berdasarkan sistem kepercayaan dan praktik ritual. Misal: Islam, Kristen, Hindu, Buddha.</li>
+                                    <li><strong>Jenis Kelamin:</strong> Laki-laki dan perempuan.</li>
+                                    <li><strong>Profesi/Pekerjaan:</strong> Berdasarkan jenis keahlian atau mata pencaharian.</li>
+                                    <li><strong>Klan/Marga:</strong> Berdasarkan garis keturunan.</li>
+                                </ul>
+                                <p class="mt-2"><strong>Implikasi Diferensiasi Sosial:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Primordialisme:</strong> Pandangan yang memegang teguh hal-hal yang dibawa sejak kecil (suku, ras, agama).</li>
+                                    <li><strong>Etnosentrisme:</strong> Anggapan bahwa kebudayaan sendiri lebih baik dari kebudayaan lain.</li>
+                                    <li><strong>Politik Aliran (Sektarian):</strong> Politik yang didasarkan pada kelompok tertentu (agama, suku).</li>
+                                    <li><strong>Konsolidasi:</strong> Penguatan identitas kelompok internal.</li>
+                                    <li><strong>Interseksi:</strong> Persilangan keanggotaan dalam berbagai kelompok sosial.</li>
+                                </ul>
+                                <p class="mt-2">Diferensiasi menunjukkan kemajemukan masyarakat. Jika dikelola dengan baik (toleransi, saling menghargai), menjadi kekayaan. Jika tidak, berpotensi menimbulkan konflik.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sos-interaksi" class="content-card">
+                    <h3 class="text-2xl font-semibold mb-5">Bentuk-Bentuk Interaksi Sosial</h3>
+                    <p class="mb-4 text-gray-600">Interaksi sosial adalah hubungan timbal balik yang dinamis antara individu dengan individu, individu dengan kelompok, atau kelompok dengan kelompok. Interaksi sosial merupakan syarat utama terjadinya aktivitas sosial dan pembentukan masyarakat.</p>
+                    <p class="mb-4 text-gray-600"><strong>Syarat Terjadinya Interaksi Sosial:</strong></p>
+                    <ul class="list-disc list-inside ml-4 mb-4 text-gray-600">
+                        <li><strong>Kontak Sosial:</strong> Hubungan fisik atau non-fisik. Bisa primer (langsung tatap muka) atau sekunder (melalui perantara: telepon, surat, media sosial).</li>
+                        <li><strong>Komunikasi:</strong> Proses penyampaian pesan (informasi, ide, perasaan) dari satu pihak ke pihak lain. Melibatkan komunikator, komunikan, pesan, media, dan efek.</li>
+                    </ul>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                            <h4 class="font-semibold text-xl text-green-700 mb-3">🤝 Proses Asosiatif (Membangun Persatuan)</h4>
+                            <ul class="space-y-3 text-green-600 text-sm">
+                                <li><strong>Kerja Sama (Cooperation):</strong> Usaha bersama antar individu/kelompok untuk mencapai tujuan bersama. Bentuknya: tawar-menawar (bargaining), kooptasi (penerimaan unsur baru dalam kepemimpinan), koalisi (gabungan dua kelompok atau lebih).</li>
+                                <li><strong>Akomodasi (Accommodation):</strong> Proses penyesuaian diri individu/kelompok yang semula bertentangan untuk meredakan konflik. Tujuannya mencapai keseimbangan. Bentuknya: koersi, kompromi, arbitrasi, mediasi, konsiliasi, toleransi, stalemate, ajudikasi.</li>
+                                <li><strong>Asimilasi (Assimilation):</strong> Proses peleburan dua kebudayaan atau lebih menjadi satu kebudayaan baru, di mana ciri khas masing-masing kebudayaan asli mulai hilang. Ditandai dengan pengurangan perbedaan dan identifikasi diri dengan kepentingan bersama.</li>
+                                <li><strong>Akulturasi (Acculturation):</strong> Proses perpaduan dua kebudayaan atau lebih yang berbeda tanpa menghilangkan ciri khas kebudayaan asli masing-masing. Unsur budaya asing diterima dan diolah ke dalam budaya sendiri.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                            <h4 class="font-semibold text-xl text-red-700 mb-3">⚔️ Proses Disosiatif (Merenggangkan Solidaritas)</h4>
+                            <ul class="space-y-3 text-red-600 text-sm">
+                                <li><strong>Persaingan (Competition):</strong> Proses sosial di mana individu/kelompok bersaing untuk mendapatkan sesuatu yang terbatas (kedudukan, keuntungan) tanpa menggunakan ancaman atau kekerasan.</li>
+                                <li><strong>Kontravensi (Contravention):</strong> Sikap menentang atau tidak suka yang tersembunyi terhadap rencana atau pandangan orang/kelompok lain. Berada antara persaingan dan konflik. Bentuknya: perbuatan menghalangi, provokasi, intimidasi, penyangkalan.</li>
+                                <li><strong>Pertentangan/Konflik (Conflict):</strong> Proses sosial di mana individu/kelompok berusaha mencapai tujuannya dengan jalan menentang pihak lawan, disertai ancaman dan/atau kekerasan. Tujuannya bisa untuk melenyapkan atau membuat lawan tidak berdaya.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                 <div id="sos-perubahan" class="content-card">
+                    <h3 class="text-2xl font-semibold mb-5">Dinamika dan Perubahan Sosial</h3>
+                    <p class="mb-6 text-gray-600">Masyarakat bersifat dinamis, artinya selalu mengalami perubahan seiring waktu. Perubahan sosial adalah perubahan pada lembaga-lembaga kemasyarakatan yang memengaruhi sistem sosialnya, termasuk nilai, sikap, dan pola perilaku di antara kelompok-kelompok dalam masyarakat.</p>
+                    <p class="mb-4 text-gray-600"><strong>Faktor Penyebab Perubahan Sosial:</strong></p>
+                    <ul class="list-disc list-inside ml-4 mb-4 text-gray-600">
+                        <li><strong>Faktor Internal:</strong> Bertambah/berkurangnya penduduk, penemuan baru (discovery, invention, inovasi), konflik dalam masyarakat, pemberontakan/revolusi.</li>
+                        <li><strong>Faktor Eksternal:</strong> Perubahan lingkungan alam (bencana), peperangan, pengaruh kebudayaan masyarakat lain (difusi, akulturasi, asimilasi).</li>
+                    </ul>
+                     <p class="mb-4 text-gray-600"><strong>Faktor Pendorong Perubahan Sosial:</strong> Kontak dengan budaya lain, sistem pendidikan maju, sikap menghargai hasil karya, toleransi, sistem stratifikasi terbuka, ketidakpuasan masyarakat, orientasi ke masa depan.</p>
+                     <p class="mb-6 text-gray-600"><strong>Faktor Penghambat Perubahan Sosial:</strong> Kurangnya hubungan dengan masyarakat lain, perkembangan IPTEK lambat, sikap tradisional, adat/kebiasaan yang kuat, kepentingan yang tertanam kuat (vested interest), rasa takut akan kegoyahan integrasi, prasangka terhadap hal baru.</p>
+                    
+                    <h4 class="text-xl font-medium mb-4">Teori-Teori Perubahan Sosial</h4>
+                    <div>
+                        <div class="border-b border-gray-300 mb-5">
+                            <nav class="-mb-px flex space-x-6" aria-label="Tabs">
+                                <button class="tab-btn whitespace-nowrap py-3 px-1 text-base tab-btn-active" data-target="teori-evolusi-detail">Teori Evolusi</button>
+                                <button class="tab-btn whitespace-nowrap py-3 px-1 text-base" data-target="teori-konflik-detail">Teori Konflik</button>
+                                <button class="tab-btn whitespace-nowrap py-3 px-1 text-base" data-target="teori-fungsional-detail">Teori Fungsional</button>
+                                <button class="tab-btn whitespace-nowrap py-3 px-1 text-base" data-target="teori-siklus-detail">Teori Siklus</button>
+                            </nav>
+                        </div>
+                        <div id="tab-container" class="min-h-[150px]">
+                            <div id="teori-evolusi-detail" class="tab-content active-tab">
+                                <h5 class="font-semibold text-lg mb-2">Teori Evolusi</h5>
+                                <p class="text-gray-600">Memandang perubahan sosial sebagai proses yang lambat, bertahap, dan linear, di mana masyarakat berkembang dari bentuk yang sederhana menuju bentuk yang lebih kompleks dan maju. Tokoh: Auguste Comte, Herbert Spencer, Emile Durkheim (evolusi unilinear, multilinear, universal).</p>
+                            </div>
+                            <div id="teori-konflik-detail" class="tab-content">
+                                <h5 class="font-semibold text-lg mb-2">Teori Konflik</h5>
+                                <p class="text-gray-600">Menyatakan bahwa perubahan sosial didorong oleh konflik kepentingan dan pertentangan antar kelompok sosial (kelas, ras, gender) yang berebut sumber daya langka seperti kekuasaan, kekayaan, dan status. Perubahan adalah hasil dari dialektika konflik. Tokoh: Karl Marx, Ralf Dahrendorf.</p>
+                            </div>
+                            <div id="teori-fungsional-detail" class="tab-content">
+                                 <h5 class="font-semibold text-lg mb-2">Teori Fungsional (Struktural Fungsional)</h5>
+                                <p class="text-gray-600">Melihat masyarakat sebagai suatu sistem yang terdiri dari bagian-bagian yang saling berhubungan dan memiliki fungsi masing-masing untuk menjaga keseimbangan (ekuilibrium). Perubahan sosial terjadi sebagai adaptasi sistem untuk mencapai keseimbangan baru ketika ada disfungsi atau gangguan pada salah satu bagian. Tokoh: Talcott Parsons, Robert K. Merton.</p>
+                            </div>
+                            <div id="teori-siklus-detail" class="tab-content">
+                                <h5 class="font-semibold text-lg mb-2">Teori Siklus</h5>
+                                <p class="text-gray-600">Berpandangan bahwa perubahan sosial mengikuti pola berulang seperti siklus: lahir, tumbuh, berkembang, matang, mengalami kemunduran, lalu hancur, dan siklus ini akan berulang kembali. Tidak ada akhir yang pasti, hanya perputaran. Tokoh: Oswald Spengler, Arnold Toynbee, Pitirim Sorokin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="matematika" class="content-section">
+            <header class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-[#FF8C00] mb-3">📐 Matematika: Logika, Pola, dan Pemecahan Masalah</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Matematika adalah bahasa universal yang melatih kemampuan berpikir logis, analitis, dan sistematis. Mari kita kuasai konsep-konsep penting di semester ini untuk memecahkan berbagai masalah.</p>
+            </header>
+            
+            <div id="matematika-content-container" class="space-y-10">
+                <div id="mat-trigonometri" class="content-card">
+                    <h3 class="text-2xl font-semibold mb-5">Trigonometri</h3>
+                    <p class="mb-6 text-gray-600">Trigonometri adalah cabang matematika yang mempelajari hubungan antara sisi dan sudut pada segitiga, serta fungsi-fungsi dasar yang muncul dari hubungan tersebut. Sangat berguna dalam berbagai bidang seperti fisika, teknik, astronomi, dan navigasi.</p>
+                    <div class="space-y-4">
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>1. Perbandingan Trigonometri pada Segitiga Siku-Siku</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Misalkan segitiga ABC siku-siku di C, dan α adalah sudut di A:</p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li>Sisi depan (de): BC</li>
+                                    <li>Sisi samping (sa): AC</li>
+                                    <li>Sisi miring (mi): AB</li>
+                                </ul>
+                                <p class="mt-2">Perbandingan:</p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Sinus (sin α)</strong> = de / mi = BC / AB</li>
+                                    <li><strong>Cosinus (cos α)</strong> = sa / mi = AC / AB</li>
+                                    <li><strong>Tangen (tan α)</strong> = de / sa = BC / AC</li>
+                                    <li><strong>Cosecan (csc α)</strong> = 1 / sin α = mi / de = AB / BC</li>
+                                    <li><strong>Secan (sec α)</strong> = 1 / cos α = mi / sa = AB / AC</li>
+                                    <li><strong>Cotangen (cot α)</strong> = 1 / tan α = sa / de = AC / BC</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>2. Nilai Perbandingan Trigonometri Sudut Istimewa</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Sudut istimewa: 0°, 30°, 45°, 60°, 90°</p>
+                                <div class="overflow-x-auto mt-2">
+                                    <table class="min-w-full text-sm text-left text-gray-500">
+                                        <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                                            <tr>
+                                                <th scope="col" class="px-6 py-3">Sudut (α)</th><th scope="col" class="px-6 py-3">sin α</th><th scope="col" class="px-6 py-3">cos α</th><th scope="col" class="px-6 py-3">tan α</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="bg-white border-b"><td class="px-6 py-4">0°</td><td class="px-6 py-4">0</td><td class="px-6 py-4">1</td><td class="px-6 py-4">0</td></tr>
+                                            <tr class="bg-gray-50 border-b"><td class="px-6 py-4">30°</td><td class="px-6 py-4">1/2</td><td class="px-6 py-4">√3/2</td><td class="px-6 py-4">√3/3</td></tr>
+                                            <tr class="bg-white border-b"><td class="px-6 py-4">45°</td><td class="px-6 py-4">√2/2</td><td class="px-6 py-4">√2/2</td><td class="px-6 py-4">1</td></tr>
+                                            <tr class="bg-gray-50 border-b"><td class="px-6 py-4">60°</td><td class="px-6 py-4">√3/2</td><td class="px-6 py-4">1/2</td><td class="px-6 py-4">√3</td></tr>
+                                            <tr class="bg-white"><td class="px-6 py-4">90°</td><td class="px-6 py-4">1</td><td class="px-6 py-4">0</td><td class="px-6 py-4">Tak terdefinisi</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>3. Relasi Sudut di Berbagai Kuadran</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Lingkaran dibagi 4 kuadran:</p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li>Kuadran I (0° - 90°): Semua positif (sin, cos, tan).</li>
+                                    <li>Kuadran II (90° - 180°): Hanya sin positif. Relasi: (180° - α) atau (90° + α).</li>
+                                    <li>Kuadran III (180° - 270°): Hanya tan positif. Relasi: (180° + α) atau (270° - α).</li>
+                                    <li>Kuadran IV (270° - 360°): Hanya cos positif. Relasi: (360° - α) atau (270° + α) atau (-α).</li>
+                                </ul>
+                                <p class="mt-2">Contoh: sin(120°) = sin(180°-60°) = sin(60°) = √3/2. cos(210°) = cos(180°+30°) = -cos(30°) = -√3/2.</p>
+                            </div>
+                        </div>
+                         <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>4. Identitas Trigonometri Dasar</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li>tan α = sin α / cos α</li>
+                                    <li>cot α = cos α / sin α = 1 / tan α</li>
+                                    <li>sin²α + cos²α = 1</li>
+                                    <li>1 + tan²α = sec²α</li>
+                                    <li>1 + cot²α = csc²α</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>5. Aturan Sinus dan Cosinus (pada Segitiga Sembarang)</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Untuk segitiga ABC dengan sisi a (depan A), b (depan B), c (depan C):</p>
+                                <p class="mt-2"><strong>Aturan Sinus:</strong> a/sin A = b/sin B = c/sin C = 2R (R = jari-jari lingkaran luar)</p>
+                                <p class="mt-2"><strong>Aturan Cosinus:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li>a² = b² + c² - 2bc cos A</li>
+                                    <li>b² = a² + c² - 2ac cos B</li>
+                                    <li>c² = a² + b² - 2ab cos C</li>
+                                </ul>
+                                <p class="mt-2"><strong>Luas Segitiga:</strong> L = ½ ab sin C = ½ ac sin B = ½ bc sin A</p>
+                            </div>
+                        </div>
+                         <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>6. Grafik Fungsi Trigonometri</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Fungsi y = sin x, y = cos x, y = tan x memiliki grafik periodik.</p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>y = sin x:</strong> Amplitudo 1, periode 360° (2π). Nilai maks 1, min -1.</li>
+                                    <li><strong>y = cos x:</strong> Amplitudo 1, periode 360° (2π). Nilai maks 1, min -1.</li>
+                                    <li><strong>y = tan x:</strong> Periode 180° (π). Memiliki asimtot tegak.</li>
+                                </ul>
+                                <p class="mt-2">Bentuk umum: y = A sin(kx ± b) ± c atau y = A cos(kx ± b) ± c.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 p-6 bg-orange-50 rounded-lg border border-orange-200">
+                        <h4 class="text-xl font-medium mb-3 text-[#FF8C00]">Kalkulator Trigonometri Sederhana</h4>
+                        <p class="mb-4 text-gray-600 text-sm">Masukkan nilai sudut (dalam derajat) untuk menemukan nilai Sinus, Cosinus, dan Tangen.</p>
+                        <div class="flex flex-col sm:flex-row gap-4 items-center">
+                            <input type="number" id="sudutInput" placeholder="Masukkan sudut (misal: 30, 45, 60)" class="w-full sm:w-auto flex-grow p-3 border border-orange-300 rounded-md focus:ring-orange-500 focus:border-orange-500">
+                            <button id="hitungTrigono" class="w-full sm:w-auto bg-[#FF8C00] text-white font-semibold py-3 px-8 rounded-md hover:bg-orange-700 transition-colors">Hitung</button>
+                        </div>
+                        <div id="hasilTrigono" class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                            </div>
+                    </div>
+                </div>
+
+                <div id="mat-fungsi-kuadrat" class="content-card">
+                    <h3 class="text-2xl font-semibold mb-5">Fungsi Kuadrat</h3>
+                     <p class="mb-6 text-gray-600">Fungsi kuadrat adalah fungsi polinomial dengan variabel pangkat tertinggi dua. Grafiknya berbentuk parabola.</p>
+                     <div class="space-y-4">
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>1. Bentuk Umum Fungsi Kuadrat</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>y = f(x) = ax² + bx + c, dengan a ≠ 0.</p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li>a, b, c adalah konstanta.</li>
+                                    <li>Jika a > 0, parabola terbuka ke atas (memiliki nilai minimum).</li>
+                                    <li>Jika a < 0, parabola terbuka ke bawah (memiliki nilai maksimum).</li>
+                                    <li>c adalah titik potong dengan sumbu y (saat x=0).</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>2. Menggambar Grafik Fungsi Kuadrat</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Langkah-langkah:</p>
+                                <ol class="list-decimal list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Tentukan arah bukaan parabola:</strong> Lihat nilai a.</li>
+                                    <li><strong>Tentukan titik potong dengan sumbu x (akar-akar):</strong> Saat y = 0 (ax² + bx + c = 0). Gunakan pemfaktoran, melengkapkan kuadrat sempurna, atau rumus ABC. Diskriminan (D = b² - 4ac):
+                                        <ul class="list-circle list-inside ml-6">
+                                            <li>D > 0: Dua akar riil berbeda (memotong sumbu x di dua titik).</li>
+                                            <li>D = 0: Satu akar riil kembar (menyinggung sumbu x).</li>
+                                            <li>D < 0: Tidak ada akar riil (tidak memotong sumbu x). Jika a>0, D<0 -> definit positif. Jika a<0, D<0 -> definit negatif.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Tentukan titik potong dengan sumbu y:</strong> Saat x = 0 (y = c). Titik (0, c).</li>
+                                    <li><strong>Tentukan sumbu simetri:</strong> x = -b / 2a.</li>
+                                    <li><strong>Tentukan titik puncak/ekstrem (xp, yp):</strong> xp = -b / 2a, yp = -D / 4a = f(-b/2a).</li>
+                                    <li>Hubungkan titik-titik tersebut membentuk parabola mulus.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>3. Menyusun Fungsi Kuadrat</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li>Jika diketahui titik potong sumbu x (x₁,0) dan (x₂,0) serta satu titik lain: y = a(x - x₁)(x - x₂).</li>
+                                    <li>Jika diketahui titik puncak (xp, yp) dan satu titik lain: y = a(x - xp)² + yp.</li>
+                                    <li>Jika diketahui tiga titik sembarang: Substitusikan ke y = ax² + bx + c, lalu selesaikan sistem persamaan linear tiga variabel.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>4. Aplikasi Fungsi Kuadrat</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Digunakan dalam memodelkan berbagai fenomena:</p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li>Gerak parabola (lintasan peluru, lemparan bola).</li>
+                                    <li>Optimasi (mencari nilai maksimum/minimum luas, volume, keuntungan).</li>
+                                    <li>Desain jembatan gantung, antena parabola.</li>
+                                </ul>
+                            </div>
+                        </div>
+                     </div>
+                </div>
+
+                <div id="mat-vektor" class="content-card">
+                    <h3 class="text-2xl font-semibold mb-5">Vektor (Pengenalan)</h3>
+                    <p class="mb-6 text-gray-600">Vektor adalah besaran yang memiliki nilai (besar) dan arah. Berbeda dengan skalar yang hanya memiliki nilai.</p>
+                     <div class="space-y-4">
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>1. Pengertian dan Notasi Vektor</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>Skalar:</strong> Panjang, massa, waktu, suhu (hanya nilai).</p>
+                                <p class="mt-1"><strong>Vektor:</strong> Kecepatan, percepatan, gaya, perpindahan (nilai dan arah).</p>
+                                <p class="mt-2"><strong>Notasi Vektor:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li>Huruf kecil tebal (<strong>a</strong>, <strong>b</strong>) atau dengan panah di atas (a⃗, b⃗).</li>
+                                    <li>Jika diketahui titik pangkal A dan ujung B, vektornya AB⃗.</li>
+                                    <li>Vektor posisi: Vektor dengan pangkal di titik O(0,0) atau O(0,0,0). Vektor posisi titik P adalah OP⃗ atau <strong>p</strong>.</li>
+                                    <li>Dalam bentuk komponen:
+                                        <ul class="list-circle list-inside ml-6">
+                                            <li>Di R² (2 dimensi): <strong>u</strong> = (x, y) atau <strong>u</strong> = [x y]<sup>T</sup> atau <strong>u</strong> = xi + yj (i, j vektor satuan sumbu x, y).</li>
+                                            <li>Di R³ (3 dimensi): <strong>v</strong> = (x, y, z) atau <strong>v</strong> = [x y z]<sup>T</sup> atau <strong>v</strong> = xi + yj + zk (k vektor satuan sumbu z).</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>2. Operasi pada Vektor</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>Misal <strong>u</strong> = (u₁, u₂) dan <strong>v</strong> = (v₁, v₂):</p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li><strong>Kesamaan Dua Vektor:</strong> <strong>u</strong> = <strong>v</strong> jika u₁=v₁ dan u₂=v₂ (besar dan arah sama).</li>
+                                    <li><strong>Penjumlahan Vektor:</strong> <strong>u</strong> + <strong>v</strong> = (u₁ + v₁, u₂ + v₂). (Metode segitiga atau jajargenjang).</li>
+                                    <li><strong>Pengurangan Vektor:</strong> <strong>u</strong> - <strong>v</strong> = <strong>u</strong> + (-<strong>v</strong>) = (u₁ - v₁, u₂ - v₂). (-<strong>v</strong> adalah vektor yang besarnya sama dengan <strong>v</strong> tapi arahnya berlawanan).</li>
+                                    <li><strong>Perkalian Skalar dengan Vektor:</strong> k<strong>u</strong> = (ku₁, ku₂). Jika k>0, searah <strong>u</strong>. Jika k<0, berlawanan arah <strong>u</strong>. Jika k=0, vektor nol.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>3. Panjang Vektor (Modulus/Besar Vektor)</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li>Di R²: Jika <strong>u</strong> = (x, y), maka |<strong>u</strong>| = √(x² + y²).</li>
+                                    <li>Di R³: Jika <strong>v</strong> = (x, y, z), maka |<strong>v</strong>| = √(x² + y² + z²).</li>
+                                    <li>Vektor Satuan: Vektor yang panjangnya satu satuan. Vektor satuan dari <strong>u</strong> adalah ê = <strong>u</strong> / |<strong>u</strong>|.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header w-full text-left p-4 font-medium flex justify-between items-center">
+                                <span>4. Vektor di R² dan R³ (Lebih Lanjut)</span> <span class="text-xl transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p><strong>Vektor Basis:</strong></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 text-gray-600">
+                                    <li>Di R²: <strong>i</strong> = (1,0), <strong>j</strong> = (0,1). Vektor <strong>u</strong> = (x,y) dapat ditulis sebagai x<strong>i</strong> + y<strong>j</strong>.</li>
+                                    <li>Di R³: <strong>i</strong> = (1,0,0), <strong>j</strong> = (0,1,0), <strong>k</strong> = (0,0,1). Vektor <strong>v</strong> = (x,y,z) dapat ditulis sebagai x<strong>i</strong> + y<strong>j</strong> + z<strong>k</strong>.</li>
+                                </ul>
+                                <p class="mt-2"><strong>Perbandingan Vektor:</strong> Jika titik P membagi ruas garis AB dengan perbandingan AP:PB = m:n, maka vektor posisi <strong>p</strong> = (n<strong>a</strong> + m<strong>b</strong>) / (m+n).</p>
+                            </div>
+                        </div>
+                     </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-10 mt-12 border-t border-gray-200">
+        <p class="text-sm text-gray-500">&copy; 2024 Materi Belajar Interaktif. Dibuat untuk tujuan edukasi.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const subjectCards = document.querySelectorAll('.subject-card');
+            const contentSections = document.querySelectorAll('.content-section');
+            const homeSection = document.getElementById('home');
+            const stickyNav = document.getElementById('sticky-nav');
+            const navLinksContainer = document.getElementById('nav-links');
+            const homeBtn = document.getElementById('home-btn');
+
+            const navData = {
+                geografi: [
+                    { id: 'geo-dinamika', text: 'Geosfer' },
+                    { id: 'geo-keterampilan', text: 'Keterampilan' },
+                    { id: 'geo-mitigasi', text: 'Mitigasi' }
+                ],
+                sosiologi: [
+                    { id: 'sos-struktur', text: 'Struktur' },
+                    { id: 'sos-interaksi', text: 'Interaksi' },
+                    { id: 'sos-perubahan', text: 'Perubahan' }
+                ],
+                matematika: [
+                    { id: 'mat-trigonometri', text: 'Trigonometri' },
+                    { id: 'mat-fungsi-kuadrat', text: 'Fungsi Kuadrat' },
+                    { id: 'mat-vektor', text: 'Vektor' }
+                ]
+            };
+            
+            const geosferDetailContainer = document.getElementById('geosfer-detail-container');
+            let populationChartInstance = null;
+
+            function createPopulationChart() {
+                if (geosferDetailContainer && !populationChartInstance && !document.getElementById('populationChartCanvas')) {
+                    const chartHtml = `
+                    <h4 class="font-semibold text-lg mb-2 text-center text-gray-700">Ilustrasi Faktor Pertumbuhan Penduduk</h4>
+                    <p class="text-xs text-gray-500 mb-3 text-center">Contoh perbandingan pengaruh faktor pendorong dan penghambat kelahiran (skala imajiner).</p>
+                    <div class="chart-container mx-auto">
+                        <canvas id="populationChartCanvas"></canvas>
+                    </div>`;
+                    geosferDetailContainer.innerHTML = chartHtml;
+                    
+                    const ctx = document.getElementById('populationChartCanvas').getContext('2d');
+                    populationChartInstance = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Nikah Muda', 'Program KB', 'Banyak Anak Rezeki', 'Wanita Bekerja', 'Butuh Tenaga Kerja', 'Pendidikan Tinggi'],
+                            datasets: [{
+                                label: 'Faktor Pendorong (Pro-Natalitas)',
+                                data: [8, 0, 7, 0, 6, 0],
+                                backgroundColor: 'rgba(107, 142, 35, 0.6)', // OliveDrab
+                                borderColor: 'rgba(107, 142, 35, 1)',
+                                borderWidth: 1
+                            }, {
+                                label: 'Faktor Penghambat (Anti-Natalitas)',
+                                data: [0, 9, 0, 8, 0, 8.5],
+                                backgroundColor: 'rgba(255, 99, 71, 0.6)', // Tomato
+                                borderColor: 'rgba(255, 99, 71, 1)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: { beginAtZero: true, max: 10, title: { display: true, text: 'Tingkat Pengaruh (Skala 1-10)', font: {size: 10}}},
+                                x: { ticks: { autoSkip: false, maxRotation: 25, minRotation: 25, font: {size: 10} } }
+                            },
+                            plugins: {
+                                title: { display: false },
+                                legend: { labels: { font: {size: 10} } },
+                                tooltip: { titleFont: {size: 12}, bodyFont: {size:11} }
+                            }
+                        }
+                    });
+                } else if (geosferDetailContainer && populationChartInstance) {
+                     geosferDetailContainer.innerHTML = ''; // Clear if chart exists but not needed
+                     populationChartInstance.destroy();
+                     populationChartInstance = null;
+                     geosferDetailContainer.innerHTML = `<p class="text-sm text-center text-gray-500">Pilih sub-topik Antroposfer untuk melihat visualisasi data.</p>`;
+                }
+            }
+
+            function showSubject(subjectId) {
+                homeSection.style.display = 'none';
+                contentSections.forEach(section => section.classList.remove('active-content'));
+                const currentSection = document.getElementById(subjectId);
+                currentSection.classList.add('active-content');
+                stickyNav.classList.remove('hidden');
+                stickyNav.classList.add('sticky-nav-active');
+                document.body.scrollTop = 0; 
+                document.documentElement.scrollTop = 0;
+
+
+                navLinksContainer.innerHTML = '';
+                navData[subjectId].forEach(item => {
+                    const link = document.createElement('a');
+                    link.href = `#${item.id}`;
+                    link.className = 'nav-item py-2 px-3.5 rounded-md text-sm font-medium cursor-pointer';
+                    link.textContent = item.text;
+                    link.addEventListener('click', (e) => {
+                         e.preventDefault();
+                         const targetElement = document.getElementById(item.id);
+                         if (targetElement) {
+                            const offsetTop = targetElement.offsetTop - stickyNav.offsetHeight - 20; // Adjust for sticky nav height
+                            window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+                         }
+                    });
+                    navLinksContainer.appendChild(link);
+                });
+                
+                // Only create population chart if Geografi is selected AND Antroposfer accordion is open
+                // This logic will be handled by accordion click for Antroposfer
+            }
+
+            subjectCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const subjectId = card.dataset.subject;
+                    showSubject(subjectId);
+                });
+            });
+
+            homeBtn.addEventListener('click', () => {
+                homeSection.style.display = 'block';
+                contentSections.forEach(section => section.classList.remove('active-content'));
+                stickyNav.classList.add('hidden');
+                stickyNav.classList.remove('sticky-nav-active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (populationChartInstance) {
+                    populationChartInstance.destroy();
+                    populationChartInstance = null;
+                }
+                if(geosferDetailContainer) geosferDetailContainer.innerHTML = `<p class="text-sm text-center text-gray-500">Pilih sub-topik Antroposfer untuk melihat visualisasi data.</p>`;
+            });
+            
+            const accordions = document.querySelectorAll('.accordion-item');
+            accordions.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                const content = item.querySelector('.accordion-content');
+                const icon = header.querySelector('span:last-child');
+
+                header.addEventListener('click', () => {
+                    const isOpen = content.classList.contains('open');
+                    
+                    // Close all other accordions within the same parent content-card
+                    const parentCard = item.closest('.content-card');
+                    if (parentCard) {
+                        parentCard.querySelectorAll('.accordion-item').forEach(otherItem => {
+                            if (otherItem !== item) {
+                                otherItem.querySelector('.accordion-content').style.maxHeight = null;
+                                otherItem.querySelector('.accordion-content').classList.remove('open');
+                                otherItem.querySelector('.accordion-header span:last-child').style.transform = 'rotate(0deg)';
+                            }
+                        });
+                    }
+
+                    if (isOpen) {
+                        content.style.maxHeight = null;
+                        content.classList.remove('open');
+                        icon.style.transform = 'rotate(0deg)';
+                        if (item.querySelector('#geosfer-detail-container') && populationChartInstance) {
+                            // geosferDetailContainer.innerHTML = ''; // Clear chart if Antroposfer accordion is closed
+                            // populationChartInstance.destroy();
+                            // populationChartInstance = null;
+                            // geosferDetailContainer.innerHTML = `<p class="text-sm text-center text-gray-500">Pilih sub-topik Antroposfer untuk melihat visualisasi data.</p>`;
+                        }
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        content.classList.add('open');
+                        icon.style.transform = 'rotate(180deg)';
+                        if (item.querySelector('#geosfer-detail-container')) { // Check if this is the Antroposfer accordion
+                           createPopulationChart();
+                        }
+                    }
+                });
+            });
+
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const parentNav = btn.closest('nav');
+                    parentNav.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-btn-active'));
+                    btn.classList.add('tab-btn-active');
+                    
+                    const targetId = btn.dataset.target;
+                    const tabContainer = parentNav.nextElementSibling; // Assumes #tab-container is the next sibling
+                    tabContainer.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active-tab');
+                        if (content.id === targetId) {
+                            content.classList.add('active-tab');
+                        }
+                    });
+                });
+            });
+
+            const hitungTrigonoBtn = document.getElementById('hitungTrigono');
+            if (hitungTrigonoBtn) {
+                hitungTrigonoBtn.addEventListener('click', () => {
+                    const sudutInput = document.getElementById('sudutInput');
+                    const hasilContainer = document.getElementById('hasilTrigono');
+                    const sudut = parseFloat(sudutInput.value);
+
+                    if (isNaN(sudut)) {
+                        hasilContainer.innerHTML = '<p class="col-span-3 text-red-600 p-3 bg-red-100 rounded-md">Masukkan angka sudut yang valid.</p>';
+                        return;
+                    }
+
+                    const radian = sudut * (Math.PI / 180);
+                    const sinVal = Math.sin(radian).toFixed(4);
+                    const cosVal = Math.cos(radian).toFixed(4);
+                    let tanVal = Math.tan(radian);
+                    
+                    // Handle large tan values for 90, 270 etc.
+                    if (Math.abs(cosVal) < 1e-10) { // cos is very close to 0
+                        tanVal = 'Tak terdefinisi';
+                    } else {
+                        tanVal = tanVal.toFixed(4);
+                    }
+
+
+                    hasilContainer.innerHTML = `
+                        <div class="p-4 bg-orange-100 rounded-lg shadow-sm"><h5 class="font-semibold text-orange-800">Sin(${sudut}°)</h5><p class="text-2xl font-mono text-orange-700 mt-1">${sinVal}</p></div>
+                        <div class="p-4 bg-orange-100 rounded-lg shadow-sm"><h5 class="font-semibold text-orange-800">Cos(${sudut}°)</h5><p class="text-2xl font-mono text-orange-700 mt-1">${cosVal}</p></div>
+                        <div class="p-4 bg-orange-100 rounded-lg shadow-sm"><h5 class="font-semibold text-orange-800">Tan(${sudut}°)</h5><p class="text-2xl font-mono text-orange-700 mt-1">${tanVal}</p></div>
+                    `;
+                });
+            }
+             window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 200 && !stickyNav.classList.contains('hidden')) { // Show nav when scrolled past certain point AND a subject is active
+                    stickyNav.classList.add('sticky-nav-active');
+                } else {
+                    stickyNav.classList.remove('sticky-nav-active');
+                }
+            });
+
+
+        });
+    </script>
+</body>
+</html>
